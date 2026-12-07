@@ -19,7 +19,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path, help="path to the local release file")
     parser.add_argument("--expect", type=parse_digest, help="published SHA-256 to verify")
+    parser.add_argument("--quiet", action="store_true", help="suppress output when verification succeeds")
     args = parser.parse_args(argv)
+    if args.quiet and args.expect is None:
+        parser.error("--quiet requires --expect")
     try:
         digest = sha256_file(args.file)
     except OSError as error:
@@ -28,7 +31,8 @@ def main(argv: list[str] | None = None) -> int:
         if digest != args.expect:
             print(f"SHA-256 mismatch\nExpected: {args.expect}\nActual:   {digest}", file=sys.stderr)
             return 1
-        print(f"SHA-256 verified: {digest}")
+        if not args.quiet:
+            print(f"SHA-256 verified: {digest}")
     else:
         print(digest)
     return 0
