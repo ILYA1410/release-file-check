@@ -18,3 +18,4 @@ The command returns `0` when it calculates a checksum successfully or a check ma
 Use the SHA-256 published for the exact asset you downloaded. Archives for different platforms or versions have different checksums. If the check reports a mismatch, confirm the filename and version against the release page before downloading the file again.
 .
 .
+.
